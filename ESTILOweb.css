@@ -537,8 +537,12 @@ header nav a:hover {
 }
 
 .timeline-cabecalho {
-  padding: 0 80px;
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -3px;
   margin-bottom: 150px;
+  padding: 0 80px;
 }
 
 .timeline-cabecalho h2 {
@@ -559,23 +563,8 @@ header nav a:hover {
   color: #f0c43c;
 }
 
-.timeline-marcador {
-  height: 52px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 10px;
-}
-
 /* Linha gradiente a atravessar a secção */
 .timeline-barra-wrapper {
-  position: relative;
-  width: 100%;
-  height: 4px;
-}
-
-.timeline-linha-gradiente {
   width: 100%;
   height: 4px;
   background: linear-gradient(90deg, #4caf50 0%, #2196f3 22%, #f0c43c 48%, #ff7043 72%, #e91e63 88%, #7e57c2 100%);
@@ -586,28 +575,45 @@ header nav a:hover {
   display: flex;
   gap: 28px;
   padding: 0 80px;
-  overflow-x: hidden;
-  margin-top: -36px;
+  margin-top: -49px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.timeline-cartoes::-webkit-scrollbar {
+  display: none;
 }
 
 .timeline-item {
-  flex: 0 0 340px;
-  display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  width: 340px;
 }
 
-
+.timeline-marcador {
+  position: relative;
+  height: 84px;
+}
 
 .timeline-ano {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
   color: #ffffff;
   font-size: 24px;
   font-weight: 700;
-  margin-bottom: 8px;
+  line-height: 28px;
 }
 
 .timeline-ponto {
-  width: 12px;
-  height: 12px;
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
   background-color: #ffffff;
   border-radius: 50%;
 }
@@ -616,14 +622,14 @@ header nav a:hover {
 .timeline-cartao {
   background-color: #ffffff;
   padding: 12px 12px 0 12px;
-  overflow: hidden;
 }
 
 .timeline-cartao img {
   width: 100%;
-  height: 245px;
+  height: 220px;
   object-fit: cover;
   display: block;
+  background-color: #e6e6e6;
 }
 
 .timeline-cartao-info {
@@ -632,37 +638,19 @@ header nav a:hover {
 
 .timeline-data {
   margin: 0 0 6px 0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 1px;
   color: #777777;
   text-transform: uppercase;
 }
 
 .timeline-cartao-info h3 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 500;
   color: #1c1c1c;
 }
-
-@media (max-width: 768px) {
-  .timeline-cabecalho {
-    padding: 0 24px;
-  }
-
-  .timeline-cabecalho h2 {
-    font-size: 46px;
-  }
-
-  .timeline-cartoes {
-    padding: 0 24px;
-  }
-}
-
-
-
-
 /* ---- */
 
 
