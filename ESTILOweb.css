@@ -181,13 +181,16 @@ header {
 
 
 /* ESTILO TIMELINE */
+body {
+  margin: 0;
+}
+
 .timeline-secao {
   background-color: #161419;
   padding: 90px 0 70px 0;
   min-height: 100vh;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-  position: relative;
+  font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
 }
 
 .timeline-cabecalho {
@@ -200,7 +203,7 @@ header {
   font-size: 84px;
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -1.5px;
+  letter-spacing: -3px;
 }
 
 .timeline-cabecalho .texto-branco {
@@ -213,18 +216,7 @@ header {
   color: #f0c43c;
 }
 
-.timeline-marcador {
-  height: 52px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 10px;
-}
-
-/* Linha gradiente a atravessar a secção */
 .timeline-barra-wrapper {
-  position: relative;
   width: 100%;
   height: 4px;
 }
@@ -235,13 +227,17 @@ header {
   background: linear-gradient(90deg, #4caf50 0%, #2196f3 22%, #f0c43c 48%, #ff7043 72%, #e91e63 88%, #7e57c2 100%);
 }
 
-/* Contentor horizontal dos cartões */
 .timeline-cartoes {
   display: flex;
   gap: 28px;
   padding: 0 80px;
-  overflow-x: hidden;
-  margin-top: -36px;
+  margin-top: -49px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.timeline-cartoes::-webkit-scrollbar {
+  display: none;
 }
 
 .timeline-item {
@@ -250,34 +246,45 @@ header {
   flex-direction: column;
 }
 
-
+.timeline-marcador {
+  position: relative;
+  height: 84px;
+}
 
 .timeline-ano {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
   color: #ffffff;
   font-size: 24px;
   font-weight: 700;
-  margin-bottom: 8px;
+  line-height: 28px;
 }
 
 .timeline-ponto {
-  width: 12px;
-  height: 12px;
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
   background-color: #ffffff;
   border-radius: 50%;
 }
 
-/* Cartão branco */
 .timeline-cartao {
   background-color: #ffffff;
   padding: 12px 12px 0 12px;
-  overflow: hidden;
 }
 
 .timeline-cartao img {
   width: 100%;
-  height: 245px;
+  height: 220px;
   object-fit: cover;
   display: block;
+  background-color: #e6e6e6;
 }
 
 .timeline-cartao-info {
@@ -286,17 +293,17 @@ header {
 
 .timeline-data {
   margin: 0 0 6px 0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 1px;
   color: #777777;
   text-transform: uppercase;
 }
 
-timeline-cartao-info h3 {
+.timeline-cartao-info h3 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 500;
   color: #1c1c1c;
 }
 
