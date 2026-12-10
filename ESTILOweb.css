@@ -8,10 +8,13 @@
 
 /* ESTILO HEADER */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #f2f2f2;
+  background-color: rgba(242, 242, 242, 0.99);
   padding: 25px 80px;
   border-bottom: 1px solid #d9d9d9;
 }
@@ -151,6 +154,12 @@ header nav a:hover {
 
 .hero-media {
   flex: 1;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 768px) {
@@ -304,224 +313,7 @@ header nav a:hover {
 
 
 /* ESTILO ACTIVITIES */
-.bloco-atividades {
-  background-color: #f5f5f5;
-  padding: 70px 80px;
-  font-family: Arial, Helvetica, sans-serif;
-}
 
-.cabecalho-atividades {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 36px;
-}
-
-.cabecalho-atividades h1 {
-  font-size: 72px;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -1.5px;
-  color: #1c1c1c;
-}
-
-.amarelo-eunice {
-  color: #f0c43c;
-}
-
-.descricao-atividades {
-  max-width: 390px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #666666;
-}
-
-.campo-pesquisa {
-  width: 100%;
-  padding: 18px 22px;
-  background-color: #ffffff;
-  border: 1px solid #e2e2e2;
-  border-radius: 10px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  color: #1c1c1c;
-  margin-bottom: 34px;
-}
-
-.rotulo-filtro {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: #333333;
-  margin-bottom: 14px;
-}
-
-/* Grelha de categorias (3 por linha em ecrãs grandes) */
-.grelha-categorias {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-bottom: 34px;
-}
-
-.cartao-cat {
-  flex: 0 0 32%;
-  background-color: #0b0b0d;
-  color: #ffffff;
-  padding: 36px 24px 22px 24px;
-  margin-bottom: 18px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.cartao-cat h3 {
-  font-size: 26px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.cartao-cat-ativa {
-  border: 3px solid #f0c43c;
-}
-
-/* Botões de competências */
-.lista-comp {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-
-.botao-comp {
-  border: 0;
-  border-radius: 999px;
-  padding: 10px 20px;
-  margin-right: 10px;
-  margin-bottom: 10px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: #555555;
-  cursor: pointer;
-}
-
-.botao-comp-ativa {
-  border: 2px solid #1c1c1c;
-}
-
-/* Barra de contagem e limpar filtros */
-.cabecalho-resultados {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #333333;
-}
-
-.botao-reset {
-  background-color: #1e1e1e;
-  color: #ffffff;
-  border: 0;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Grelha de cartões de atividades (3 por linha) */
-.grelha-cartoes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.cartao-ativ {
-  flex: 0 0 32%;
-  background-color: #ffffff;
-  border: 1px solid #e6e6e6;
-  margin-bottom: 24px;
-  overflow: hidden;
-}
-
-.cartao-ativ img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  display: block;
-}
-
-.conteudo-cartao {
-  padding: 18px 20px 22px 20px;
-}
-
-.data-ativ {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #777777;
-  margin-bottom: 6px;
-}
-
-.titulo-ativ {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1c1c1c;
-  margin-bottom: 12px;
-}
-
-.badge-cat {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #1c1c1c;
-  border: 1px solid #1c1c1c;
-  padding: 5px 10px;
-  margin-right: 6px;
-  margin-bottom: 8px;
-}
-
-.badge-comp {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: #ffffff;
-  background-color: #2f7d6d;
-  border-radius: 999px;
-  padding: 6px 12px;
-  margin-right: 6px;
-  margin-bottom: 8px;
-}
-
-@media (max-width: 768px) {
-  .bloco-atividades {
-    padding: 40px 24px;
-  }
-
-  .cabecalho-atividades {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .cabecalho-atividades h1 {
-    font-size: 46px;
-    margin-bottom: 16px;
-  }
-
-  .cartao-cat,
-  .cartao-ativ {
-    flex: 0 0 100%;
-  }
-}
 /* ---- */
 
 
