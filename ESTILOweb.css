@@ -155,6 +155,7 @@ header nav a:hover {
   height: auto;
   object-fit: cover;
   display: inline-block;
+  vertical-align: bottom;
 }
 
 @media (max-width: 768px) {
