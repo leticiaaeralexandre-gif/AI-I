@@ -206,7 +206,7 @@ function DetalheAtividade(props) {
     )
   );
 }
-
+//-----------------
 var raizDetalhe = document.getElementById("detalhe-atividade-root");
 
 function iniciarFiltros() {
@@ -223,6 +223,8 @@ function iniciarFiltros() {
     var termo = pesquisa.value.toLowerCase();
     var quantidade = 0;
     var j;
+
+
 
     for (j = 0; j < cartoes.length; j++) {
       var artigo = cartoes[j].getElementsByTagName("article")[0];
