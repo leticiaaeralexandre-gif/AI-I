@@ -147,7 +147,6 @@ header nav a:hover {
 .Imagem-01{
   width: 60vw; 
   display: inline-block;
-  background-color: #ff2727;
 }
 
 .Imagem-01 img {
@@ -156,6 +155,7 @@ header nav a:hover {
   object-fit: cover;
   display: inline-block;
   vertical-align: bottom;
+  margin-top: 3vw;
 }
 
 @media (max-width: 768px) {
@@ -195,6 +195,10 @@ header nav a:hover {
   font-size: 68px;
   line-height: 1.05;
   color: #1c1c1c;
+}
+
+.amarelo-eunice {
+  color: #f0c43c;
 }
 
 .descricao-highlights {
