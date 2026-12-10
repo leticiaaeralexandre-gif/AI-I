@@ -3,26 +3,6 @@
 
 "use strict";
 
-var CATEGORIAS = [
-  "Celebration Days",
-  "Cultural & Diversity",
-  "Games",
-  "Social Impact",
-  "Sport & Well-being",
-  "Sustainability"
-];
-
-var COMPETENCIAS = [
-  "Cognitive flexibility",
-  "Communication",
-  "Digital competence",
-  "Global intercultural competence",
-  "Problem solving",
-  "Self-management",
-  "Teamworking",
-  "Technical competence"
-];
-
 var ATIVIDADES = [
   {
     id: 1,
@@ -107,239 +87,237 @@ var ATIVIDADES = [
   }
 ];
 
-function CartaoAtividade(props) {
-  var item = props.atividade;
-  var badges = [];
+function obterIdAtividade() {
+  var partes = window.location.search.substring(1).split("&");
   var i;
 
-  for (i = 0; i < item.competencias.length; i++) {
-    badges.push(
+  for (i = 0; i < partes.length; i++) {
+    var separador = partes[i].indexOf("=");
+    var nome = separador === -1 ? partes[i] : partes[i].substring(0, separador);
+    var valor = separador === -1 ? "" : partes[i].substring(separador + 1);
+
+    if (decodeURIComponent(nome.replace(/\+/g, " ")) === "id") {
+      return decodeURIComponent(valor.replace(/\+/g, " "));
+    }
+  }
+
+  return "";
+}
+
+function DetalheAtividade(props) {
+  var atividade = null;
+  var competencias = [];
+  var id = parseInt(obterIdAtividade(), 10);
+  var i;
+
+  for (i = 0; i < ATIVIDADES.length; i++) {
+    if (ATIVIDADES[i].id === id) {
+      atividade = ATIVIDADES[i];
+    }
+  }
+
+  if (atividade === null) {
+    return React.createElement(
+      "main",
+      { className: "detalhe-atividade" },
+      React.createElement("h1", null, "Activity not found"),
+      React.createElement(
+        "p",
+        null,
+        "The activity may have been removed or the address may be incorrect."
+      ),
+      React.createElement(
+        "a",
+        { className: "voltar-atividades", href: "index.html#atividades" },
+        "Back to activities"
+      )
+    );
+  }
+
+  for (i = 0; i < atividade.competencias.length; i++) {
+    competencias.push(
       React.createElement(
         "span",
-        { key: item.competencias[i], className: "badge-comp" },
-        item.competencias[i]
+        { key: atividade.competencias[i], className: "badge-comp" },
+        atividade.competencias[i]
       )
     );
   }
 
   return React.createElement(
-    "article",
-    { className: "cartao-ativ" },
-    React.createElement("img", {
-      src: item.imagem,
-      alt: item.titulo
-    }),
+    "main",
+    { className: "detalhe-atividade" },
     React.createElement(
-      "div",
-      { className: "conteudo-cartao" },
-      React.createElement("p", { className: "data-ativ" }, item.data),
-      React.createElement("h3", { className: "titulo-ativ" }, item.titulo),
-      React.createElement("span", { className: "badge-cat" }, item.categoria),
-      badges
+      "a",
+      { className: "voltar-atividades", href: "index.html#atividades" },
+      "← Back to activities"
+    ),
+    React.createElement(
+      "section",
+      { className: "hero-detalhe" },
+      React.createElement("img", {
+        className: "imagem-detalhe",
+        src: atividade.imagem,
+        alt: atividade.titulo
+      }),
+      React.createElement(
+        "div",
+        { className: "introducao-detalhe" },
+        React.createElement("p", { className: "data-ativ" }, atividade.data),
+        React.createElement("h1", null, atividade.titulo),
+        React.createElement("span", { className: "badge-cat" }, atividade.categoria),
+        React.createElement(
+          "p",
+          { className: "resumo-detalhe" },
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in sem nec erat facilisis consequat."
+        )
+      )
+    ),
+    React.createElement(
+      "section",
+      { className: "conteudo-detalhe" },
+      React.createElement(
+        "article",
+        { className: "descricao-detalhe" },
+        React.createElement("p", { className: "rotulo-detalhe" }, "About the activity"),
+        React.createElement(
+          "h2",
+          null,
+          "A moment in the EUNICE community"
+        ),
+        React.createElement(
+          "p",
+          null,
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        ),
+        React.createElement(
+          "p",
+          null,
+          "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        )
+      ),
+      React.createElement(
+        "aside",
+        { className: "competencias-detalhe" },
+        React.createElement("p", { className: "rotulo-detalhe" }, "What you develop"),
+        React.createElement("h2", null, "Competencies"),
+        React.createElement("div", { className: "competencias-detalhe-lista" }, competencias)
+      )
     )
   );
 }
 
-class ModuloAtividades extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      pesquisa: "",
-      categoria: "",
-      competencia: ""
-    };
-  }
+var raizDetalhe = document.getElementById("detalhe-atividade-root");
 
-  aoPesquisar(e) {
-    this.setState({ pesquisa: e.target.value });
-  }
+function iniciarFiltros() {
+  var pesquisa = document.getElementById("campo-pesquisa");
+  var botoesCategoria = document.getElementsByClassName("cartao-cat");
+  var botoesCompetencia = document.getElementsByClassName("botao-comp");
+  var botaoLimpar = document.getElementById("limpar-filtros");
+  var categoriaSelecionada = "";
+  var competenciaSelecionada = "";
+  var i;
 
-  aoClicarCategoria(cat) {
-    if (this.state.categoria === cat) {
-      this.setState({ categoria: "" });
-    } else {
-      this.setState({ categoria: cat });
+  function filtrarCartoes() {
+    var cartoes = document.getElementsByClassName("link-cartao-ativ");
+    var termo = pesquisa.value.toLowerCase();
+    var quantidade = 0;
+    var j;
+
+    for (j = 0; j < cartoes.length; j++) {
+      var artigo = cartoes[j].getElementsByTagName("article")[0];
+      var texto = cartoes[j].textContent.toLowerCase();
+      var categoria = artigo.getAttribute("data-categoria");
+      var competencias = artigo.getAttribute("data-competencias");
+      var corresponde = texto.indexOf(termo) !== -1;
+
+      if (categoriaSelecionada !== "" && categoria !== categoriaSelecionada) {
+        corresponde = false;
+      }
+
+      if (competenciaSelecionada !== "" && competencias.indexOf("|" + competenciaSelecionada + "|") === -1) {
+        corresponde = false;
+      }
+
+      cartoes[j].style.display = corresponde ? "" : "none";
+
+      if (corresponde) {
+        quantidade++;
+      }
     }
+
+    document.getElementById("quantidade-atividades").textContent = "Activities (" + quantidade + ")";
+    document.getElementById("sem-resultados").style.display = quantidade === 0 ? "block" : "none";
   }
 
-  aoClicarCompetencia(comp) {
-    if (this.state.competencia === comp) {
-      this.setState({ competencia: "" });
-    } else {
-      this.setState({ competencia: comp });
-    }
-  }
+  pesquisa.addEventListener("input", filtrarCartoes);
 
-  aoLimpar() {
-    this.setState({
-      pesquisa: "",
-      categoria: "",
-      competencia: ""
+  for (i = 0; i < botoesCategoria.length; i++) {
+    botoesCategoria[i].addEventListener("click", function() {
+      if (categoriaSelecionada === this.getAttribute("data-categoria")) {
+        categoriaSelecionada = "";
+      } else {
+        categoriaSelecionada = this.getAttribute("data-categoria");
+      }
+
+      var j;
+      for (j = 0; j < botoesCategoria.length; j++) {
+        var ativo = botoesCategoria[j].getAttribute("data-categoria") === categoriaSelecionada;
+        botoesCategoria[j].className = ativo ? "cartao-cat cartao-cat-ativa" : "cartao-cat";
+        botoesCategoria[j].setAttribute("aria-pressed", ativo ? "true" : "false");
+      }
+
+      filtrarCartoes();
     });
   }
 
-  filtrarLista() {
-    var lista = [];
-    var termo = this.state.pesquisa.toLowerCase();
-    var i;
-    var j;
-
-    for (i = 0; i < ATIVIDADES.length; i++) {
-      var item = ATIVIDADES[i];
-      var okPesquisa = true;
-      var okCategoria = true;
-      var okCompetencia = true;
-
-      if (termo !== "") {
-        var titulo = item.titulo.toLowerCase();
-        var categoria = item.categoria.toLowerCase();
-        var competencias = item.competencias.join(" ").toLowerCase();
-        if (titulo.indexOf(termo) === -1 && categoria.indexOf(termo) === -1 && competencias.indexOf(termo) === -1) {
-          okPesquisa = false;
-        }
+  for (i = 0; i < botoesCompetencia.length; i++) {
+    botoesCompetencia[i].addEventListener("click", function() {
+      if (competenciaSelecionada === this.getAttribute("data-competencia")) {
+        competenciaSelecionada = "";
+      } else {
+        competenciaSelecionada = this.getAttribute("data-competencia");
       }
 
-      if (this.state.categoria !== "" && item.categoria !== this.state.categoria) {
-        okCategoria = false;
+      var j;
+      for (j = 0; j < botoesCompetencia.length; j++) {
+        var ativo = botoesCompetencia[j].getAttribute("data-competencia") === competenciaSelecionada;
+        botoesCompetencia[j].className = ativo ? "botao-comp botao-comp-ativa" : "botao-comp";
+        botoesCompetencia[j].setAttribute("aria-pressed", ativo ? "true" : "false");
       }
 
-      if (this.state.competencia !== "") {
-        var temComp = false;
-        for (j = 0; j < item.competencias.length; j++) {
-          if (item.competencias[j] === this.state.competencia) {
-            temComp = true;
-          }
-        }
-        if (!temComp) {
-          okCompetencia = false;
-        }
-      }
-
-      if (okPesquisa && okCategoria && okCompetencia) {
-        lista.push(item);
-      }
-    }
-
-    return lista;
+      filtrarCartoes();
+    });
   }
 
-  render() {
-    var self = this;
-    var filtradas = this.filtrarLista();
-    var catsRender = [];
-    var compsRender = [];
-    var cardsRender = [];
-    var i;
+  botaoLimpar.addEventListener("click", function() {
+    pesquisa.value = "";
+    categoriaSelecionada = "";
+    competenciaSelecionada = "";
 
-    for (i = 0; i < CATEGORIAS.length; i++) {
-      (function(nomeCat) {
-        var cls = "cartao-cat";
-        if (self.state.categoria === nomeCat) {
-          cls = "cartao-cat cartao-cat-ativa";
-        }
-        catsRender.push(
-          React.createElement(
-            "div",
-            {
-              key: nomeCat,
-              className: cls,
-              onClick: function() { self.aoClicarCategoria(nomeCat); }
-            },
-            React.createElement("h3", null, nomeCat)
-          )
-        );
-      })(CATEGORIAS[i]);
+    for (var j = 0; j < botoesCategoria.length; j++) {
+      botoesCategoria[j].className = "cartao-cat";
+      botoesCategoria[j].setAttribute("aria-pressed", "false");
     }
 
-    for (i = 0; i < COMPETENCIAS.length; i++) {
-      (function(nomeComp) {
-        var ativa = self.state.competencia === nomeComp;
-        var clsComp = ativa ? "botao-comp botao-comp-ativa" : "botao-comp";
-        var rotuloComp = ativa ? "✓ " + nomeComp : nomeComp;
-        compsRender.push(
-          React.createElement(
-            "button",
-            {
-              key: nomeComp,
-              type: "button",
-              className: clsComp,
-              onClick: function() { self.aoClicarCompetencia(nomeComp); }
-            },
-            rotuloComp
-          )
-        );
-      })(COMPETENCIAS[i]);
+    for (j = 0; j < botoesCompetencia.length; j++) {
+      botoesCompetencia[j].className = "botao-comp";
+      botoesCompetencia[j].setAttribute("aria-pressed", "false");
     }
 
-    for (i = 0; i < filtradas.length; i++) {
-      cardsRender.push(
-        React.createElement(CartaoAtividade, {
-          key: filtradas[i].id,
-          atividade: filtradas[i]
-        })
-      );
-    }
+    filtrarCartoes();
+  });
 
-    if (cardsRender.length === 0) {
-      cardsRender.push(
-        React.createElement("p", { key: "sem-resultados" }, "Nenhuma atividade encontrada.")
-      );
-    }
-
-    return React.createElement(
-      "div",
-      null,
-      React.createElement(
-        "section",
-        { id: "atividades", className: "bloco-atividades" },
-        React.createElement(
-          "div",
-          { className: "cabecalho-atividades" },
-          React.createElement(
-            "h1",
-            null,
-            "Discover.",
-            React.createElement("br"),
-            React.createElement("span", { className: "amarelo-eunice" }, "Filter. Remember.")
-          ),
-          React.createElement(
-            "p",
-            { className: "descricao-atividades" },
-            "From classrooms to playing fields — discover the experiences that shaped the EUNICE community."
-          )
-        ),
-        React.createElement("input", {
-          type: "search",
-          className: "campo-pesquisa",
-          placeholder: "Search by activity, location or competency...",
-          value: this.state.pesquisa,
-          onChange: function(e) { self.aoPesquisar(e); }
-        }),
-        React.createElement("p", { className: "rotulo-filtro" }, "Categories"),
-        React.createElement("div", { className: "grelha-categorias" }, catsRender),
-        React.createElement("p", { className: "rotulo-filtro" }, "Competencies"),
-        React.createElement("div", { className: "lista-comp" }, compsRender),
-        React.createElement(
-          "div",
-          { className: "cabecalho-resultados" },
-          React.createElement("p", null, "Activities (" + filtradas.length + ")"),
-          React.createElement(
-            "button",
-            {
-              type: "button",
-              className: "botao-reset",
-              onClick: function() { self.aoLimpar(); }
-            },
-            "Limpar filtros"
-          )
-        ),
-        React.createElement("div", { className: "grelha-cartoes" }, cardsRender)
-      )
-    );
-  }
+  filtrarCartoes();
 }
 
-ReactDOM.render(
-  React.createElement(ModuloAtividades, null),
-  document.getElementById("atividades-root")
-);
+if (document.getElementById("categorias-filtro") !== null) {
+  iniciarFiltros();
+}
+
+if (raizDetalhe !== null) {
+  ReactDOM.render(
+    React.createElement(DetalheAtividade, null),
+    raizDetalhe
+  );
+}

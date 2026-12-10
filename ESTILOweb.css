@@ -152,6 +152,8 @@ body {
   display: flex;
   align-items: center;
   border-bottom: 4px solid #f4c414;
+  font-family: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -182,6 +184,10 @@ body {
   border: 2px solid #111111;
 }
 
+.botao-comp-ativa::before {
+  content: "✓ ";
+}
+
 .cabecalho-resultados {
   display: flex;
   justify-content: space-between;
@@ -204,10 +210,29 @@ body {
 }
 
 .cartao-ativ {
-  width: 32%;
   border: 1px solid #e6e6e6;
   background-color: #ffffff;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-cartao-ativ {
+  display: block;
+  width: 32%;
   margin-bottom: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-cartao-ativ:hover .cartao-ativ,
+.link-cartao-ativ:focus .cartao-ativ {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.link-cartao-ativ:focus-visible {
+  outline: 3px solid #f4c414;
+  outline-offset: 4px;
 }
 
 .cartao-ativ img {
@@ -255,14 +280,139 @@ body {
   color: #1b365d;
 }
 
+.detalhe-atividade {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.voltar-atividades {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #111111;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.voltar-atividades:hover {
+  color: #a77f00;
+}
+
+.hero-detalhe {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.imagem-detalhe {
+  display: block;
+  width: 52%;
+  min-height: 360px;
+  object-fit: cover;
+  background-color: #161616;
+}
+
+.introducao-detalhe {
+  flex: 1;
+}
+
+.introducao-detalhe h1 {
+  margin: 12px 0 18px;
+  font-size: 48px;
+  line-height: 1.08;
+}
+
+.resumo-detalhe {
+  margin-top: 20px;
+  color: #555555;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.conteudo-detalhe {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  padding-top: 36px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.descricao-detalhe {
+  max-width: 720px;
+}
+
+.rotulo-detalhe {
+  margin-bottom: 12px;
+  color: #977500;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.descricao-detalhe h2,
+.competencias-detalhe h2 {
+  margin-bottom: 16px;
+  font-size: 26px;
+}
+
+.descricao-detalhe > p:last-child,
+.descricao-detalhe > p:nth-last-child(2) {
+  margin-bottom: 16px;
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.competencias-detalhe {
+  min-width: 260px;
+}
+
+.competencias-detalhe-lista {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 @media screen and (max-width: 768px) {
   .cabecalho-atividades {
     flex-direction: column;
   }
 
-  .cartao-cat,
-  .cartao-ativ {
+  .cartao-cat {
     width: 100%;
+  }
+
+  .link-cartao-ativ {
+    width: 100%;
+  }
+
+  .hero-detalhe,
+  .conteudo-detalhe {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-detalhe {
+    gap: 24px;
+  }
+
+  .imagem-detalhe {
+    width: 100%;
+    min-height: 240px;
+  }
+
+  .introducao-detalhe h1 {
+    font-size: 36px;
+  }
+
+  .conteudo-detalhe {
+    gap: 32px;
+  }
+
+  .competencias-detalhe {
+    min-width: 0;
   }
 }
 

@@ -2,10 +2,9 @@
 <html lang="pt">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Portfólio Atividades EUNICE</title>
         <link rel="stylesheet" href="ESTILOweb.css">
-        <script src="https://unpkg.com/react@16/umd/react.development.js" crossorigin></script>
-        <script src="https://unpkg.com/react-dom@16/umd/react-dom.development.js" crossorigin></script>
     </head>
 
     <body>
@@ -37,7 +36,74 @@
         <!---->
 
         <!-- ACTIVITIES -->
-        <div id="atividades-root"></div>
+        <main>
+            <section id="atividades" class="bloco-atividades">
+                <div class="cabecalho-atividades">
+                    <h1>Discover.<br><span class="amarelo-eunice">Filter. Remember.</span></h1>
+                    <p class="descricao-atividades">From classrooms to playing fields — discover the experiences that shaped the EUNICE community.</p>
+                </div>
+
+                <input id="campo-pesquisa" class="campo-pesquisa" type="search" placeholder="Search by activity or competency..." aria-label="Search activities">
+
+                <p class="rotulo-filtro">Categories</p>
+                <div id="categorias-filtro" class="grelha-categorias">
+                    <button class="cartao-cat" type="button" data-categoria="Celebration Days" aria-pressed="false"><h3>Celebration Days</h3></button>
+                    <button class="cartao-cat" type="button" data-categoria="Cultural &amp; Diversity" aria-pressed="false"><h3>Cultural &amp; Diversity</h3></button>
+                    <button class="cartao-cat" type="button" data-categoria="Games" aria-pressed="false"><h3>Games</h3></button>
+                    <button class="cartao-cat" type="button" data-categoria="Social Impact" aria-pressed="false"><h3>Social Impact</h3></button>
+                    <button class="cartao-cat" type="button" data-categoria="Sport &amp; Well-being" aria-pressed="false"><h3>Sport &amp; Well-being</h3></button>
+                    <button class="cartao-cat" type="button" data-categoria="Sustainability" aria-pressed="false"><h3>Sustainability</h3></button>
+                </div>
+
+                <p class="rotulo-filtro">Competencies</p>
+                <div id="competencias-filtro" class="lista-comp">
+                    <button class="botao-comp" type="button" data-competencia="Cognitive flexibility" aria-pressed="false">Cognitive flexibility</button>
+                    <button class="botao-comp" type="button" data-competencia="Communication" aria-pressed="false">Communication</button>
+                    <button class="botao-comp" type="button" data-competencia="Digital competence" aria-pressed="false">Digital competence</button>
+                    <button class="botao-comp" type="button" data-competencia="Global intercultural competence" aria-pressed="false">Global intercultural competence</button>
+                    <button class="botao-comp" type="button" data-competencia="Problem solving" aria-pressed="false">Problem solving</button>
+                    <button class="botao-comp" type="button" data-competencia="Self-management" aria-pressed="false">Self-management</button>
+                    <button class="botao-comp" type="button" data-competencia="Teamworking" aria-pressed="false">Teamworking</button>
+                    <button class="botao-comp" type="button" data-competencia="Technical competence" aria-pressed="false">Technical competence</button>
+                </div>
+
+                <div class="cabecalho-resultados">
+                    <p id="quantidade-atividades">Activities (9)</p>
+                    <button id="limpar-filtros" class="botao-reset" type="button">Limpar filtros</button>
+                </div>
+
+                <div id="grelha-cartoes" class="grelha-cartoes">
+                    <a class="link-cartao-ativ" href="atividade.html?id=1">
+                        <article class="cartao-ativ" data-categoria="Sport &amp; Well-being" data-competencias="|Teamworking|Global intercultural competence|"><img src="IMAGENS/LOGOEUNICE.png" alt="Alliance Games 2024"><div class="conteudo-cartao"><p class="data-ativ">21-25 OCTOBER 2024</p><h3 class="titulo-ativ">Alliance Games 2024</h3><span class="badge-cat">Sport &amp; Well-being</span><span class="badge-comp">Teamworking</span><span class="badge-comp">Global intercultural competence</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=2">
+                        <article class="cartao-ativ" data-categoria="Social Impact" data-competencias="|Communication|Global intercultural competence|"><img src="IMAGENS/LOGOEUNICE.png" alt="Wall of Femme 2025"><div class="conteudo-cartao"><p class="data-ativ">8 MARCH 2025</p><h3 class="titulo-ativ">Wall of Femme 2025</h3><span class="badge-cat">Social Impact</span><span class="badge-comp">Communication</span><span class="badge-comp">Global intercultural competence</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=3">
+                        <article class="cartao-ativ" data-categoria="Games" data-competencias="|Digital competence|Problem solving|"><img src="IMAGENS/LOGOEUNICE.png" alt="EUNICE On Route 2025"><div class="conteudo-cartao"><p class="data-ativ">8 MAY 2025</p><h3 class="titulo-ativ">EUNICE On Route 2025</h3><span class="badge-cat">Games</span><span class="badge-comp">Digital competence</span><span class="badge-comp">Problem solving</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=4">
+                        <article class="cartao-ativ" data-categoria="Sport &amp; Well-being" data-competencias="|Teamworking|Self-management|"><img src="IMAGENS/LOGOEUNICE.png" alt="Palio d'Ateneo 2025"><div class="conteudo-cartao"><p class="data-ativ">16-18 MAY 2025</p><h3 class="titulo-ativ">Palio d'Ateneo 2025</h3><span class="badge-cat">Sport &amp; Well-being</span><span class="badge-comp">Teamworking</span><span class="badge-comp">Self-management</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=5">
+                        <article class="cartao-ativ" data-categoria="Cultural &amp; Diversity" data-competencias="|Communication|Global intercultural competence|"><img src="IMAGENS/LOGOEUNICE.png" alt="EUNICE &amp; Music 2025"><div class="conteudo-cartao"><p class="data-ativ">22 MAY 2025</p><h3 class="titulo-ativ">EUNICE &amp; Music 2025</h3><span class="badge-cat">Cultural &amp; Diversity</span><span class="badge-comp">Communication</span><span class="badge-comp">Global intercultural competence</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=6">
+                        <article class="cartao-ativ" data-categoria="Sustainability" data-competencias="|Teamworking|Technical competence|"><img src="IMAGENS/LOGOEUNICE.png" alt="Volunteering Camp 2025"><div class="conteudo-cartao"><p class="data-ativ">7-12 JULY 2025</p><h3 class="titulo-ativ">Volunteering Camp 2025</h3><span class="badge-cat">Sustainability</span><span class="badge-comp">Teamworking</span><span class="badge-comp">Technical competence</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=7">
+                        <article class="cartao-ativ" data-categoria="Celebration Days" data-competencias="|Communication|Global intercultural competence|"><img src="IMAGENS/LOGOEUNICE.png" alt="Day of Languages 2025"><div class="conteudo-cartao"><p class="data-ativ">2 OCTOBER 2025</p><h3 class="titulo-ativ">Day of Languages 2025</h3><span class="badge-cat">Celebration Days</span><span class="badge-comp">Communication</span><span class="badge-comp">Global intercultural competence</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=8">
+                        <article class="cartao-ativ" data-categoria="Games" data-competencias="|Cognitive flexibility|Self-management|"><img src="IMAGENS/LOGOEUNICE.png" alt="E-Chess Tournament 2025"><div class="conteudo-cartao"><p class="data-ativ">28 NOVEMBER 2025</p><h3 class="titulo-ativ">E-Chess Tournament 2025</h3><span class="badge-cat">Games</span><span class="badge-comp">Cognitive flexibility</span><span class="badge-comp">Self-management</span></div></article>
+                    </a>
+                    <a class="link-cartao-ativ" href="atividade.html?id=9">
+                        <article class="cartao-ativ" data-categoria="Sustainability" data-competencias="|Teamworking|Problem solving|"><img src="IMAGENS/LOGOEUNICE.png" alt="Earth Day 2026"><div class="conteudo-cartao"><p class="data-ativ">22 APRIL 2026</p><h3 class="titulo-ativ">Earth Day 2026</h3><span class="badge-cat">Sustainability</span><span class="badge-comp">Teamworking</span><span class="badge-comp">Problem solving</span></div></article>
+                    </a>
+                </div>
+                <p id="sem-resultados" style="display: none;">Nenhuma atividade encontrada.</p>
+            </section>
+        </main>
 
         <!-- FOOTER -->
 
