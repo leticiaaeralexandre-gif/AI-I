@@ -130,6 +130,6 @@ function Timeline() {
 
 ReactDOM.render(
   React.createElement(Timeline, null),
-  document.getElementById("timeline-root")
+  document.getElementById("timeline")
 );
 /* ---- */
